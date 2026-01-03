@@ -18,7 +18,7 @@ const vt323 = VT323({
 });
 
 export const metadata: Metadata = {
-	title: "Neon Runner",
+	title: "Pareidolia Run",
 	description: "Jump, collect coins, survive.",
 };
 

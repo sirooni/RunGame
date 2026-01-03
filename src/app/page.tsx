@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Play, RotateCcw, Send, Gamepad2 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useToast } from "@/hooks/use-toast";
+import Image from "next/image";
 
 type GameState = "menu" | "playing" | "gameover";
 
@@ -64,11 +65,9 @@ export default function Home() {
 					{/* Header/HUD */}
 					<header className="flex items-center justify-between">
 						<div className="flex items-center gap-2">
-							<div className="p-2 bg-primary rounded-lg shadow-lg shadow-primary/30">
-								<Gamepad2 className="w-6 h-6 text-white" />
-							</div>
+							<Image src="/logo.png" alt="Logo" width={40} height={40} className="rounded-lg" />
 							<h1 className="text-3xl font-display font-bold text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary filter drop-shadow-sm">
-								NEON RUNNER
+								PAREIDORIA RUN
 							</h1>
 						</div>
 
