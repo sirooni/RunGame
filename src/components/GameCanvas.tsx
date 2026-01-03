@@ -25,11 +25,10 @@ export function GameCanvas({ onGameOver, onScoreUpdate, isPlaying }: GameCanvasP
     const initGame = async () => {
       if (typeof window === 'undefined') return;
       const PhaserModule = await import('phaser');
-      const Phaser = PhaserModule.default || PhaserModule;
+      const Phaser = PhaserModule.default;
       const { MainScene } = await import('@/game/MainScene');
 
       if (isPlaying && !gameRef.current && containerRef.current) {
-        console.log('Initializing Phaser Game');
         const config: Phaser.Types.Core.GameConfig = {
           type: Phaser.CANVAS,
           parent: containerRef.current,
@@ -43,6 +42,9 @@ export function GameCanvas({ onGameOver, onScoreUpdate, isPlaying }: GameCanvasP
               debug: false
             }
           },
+          dom: {
+            createContainer: true
+          },
           scene: [MainScene],
           scale: {
             mode: Phaser.Scale.FIT,
@@ -54,14 +56,14 @@ export function GameCanvas({ onGameOver, onScoreUpdate, isPlaying }: GameCanvasP
         gameRef.current = game;
 
         game.events.once('ready', () => {
-          const scene = game!.scene.getScene('MainScene') as InstanceType<typeof MainScene>;
-          if (scene) {
-            // Use refs for callbacks to avoid re-starts when props change
-            console.log('Starting MainScene');
-            scene.scene.start('MainScene', {
-              onGameOver: (score: number) => callbacksRef.current.onGameOver(score),
-              onScoreUpdate: (score: number) => callbacksRef.current.onScoreUpdate(score)
-            });
+          if (gameRef.current) {
+            const scene = gameRef.current.scene.getScene('MainScene');
+            if (scene instanceof MainScene) {
+              scene.scene.start('MainScene', {
+                onGameOver: (score: number) => callbacksRef.current.onGameOver(score),
+                onScoreUpdate: (score: number) => callbacksRef.current.onScoreUpdate(score)
+              });
+            }
           }
         });
       }
@@ -71,7 +73,6 @@ export function GameCanvas({ onGameOver, onScoreUpdate, isPlaying }: GameCanvasP
 
     return () => {
       if (gameRef.current) {
-        console.log('Destroying Phaser Game');
         gameRef.current.destroy(true);
         gameRef.current = null;
       }
