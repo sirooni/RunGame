@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@theme {
+	--font-display: var(--font-display);
+	--font-body: var(--font-body);
+
+	--color-background: var(--background);
+	--color-foreground: var(--foreground);
+	--color-primary: var(--primary);
+	--color-primary-foreground: var(--primary-foreground);
+	--color-secondary: var(--secondary);
+	--color-secondary-foreground: var(--secondary-foreground);
+	--color-accent: var(--accent);
+	--color-accent-foreground: var(--accent-foreground);
+	--color-destructive: var(--destructive);
+	--color-destructive-foreground: var(--destructive-foreground);
+	--color-muted: var(--muted);
+	--color-muted-foreground: var(--muted-foreground);
+	--color-card: var(--background);
+	--color-popover: var(--background);
+	--color-popover-foreground: var(--foreground);
+	--color-border: var(--border);
+	--color-input: var(--input);
+	--color-ring: var(--ring);
+
+	--animate-pulse: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+:root {
+	/* Colorful Arcade Palette */
+	--background: #2d004d;
+	/* Dark Purple converted from hsl(260 60% 15%) roughly */
+	--foreground: #ffffff;
+
+	--primary: #ff33cc;
+	/* Hot Pink */
+	--primary-foreground: #ffffff;
+
+	--secondary: #00ffff;
+	/* Cyan */
+	--secondary-foreground: #2d004d;
+
+	--accent: #ffff33;
+	/* Bright Yellow */
+	--accent-foreground: #2d004d;
+
+	--muted: #4b365e;
+	--muted-foreground: #cdc4d6;
+
+	--destructive: #ff3333;
+	--destructive-foreground: #ffffff;
+
+	--border: #5e4c70;
+	--input: #4b365e;
+	--ring: #ff33cc;
+
+	--radius: 1rem;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+	width: 10px;
+}
+
+::-webkit-scrollbar-track {
+	background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+	background: var(--primary);
+	border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+	background: #cc29a3;
+}
+
+/* Arcade Retro Scanline Effect */
+.scanlines::before {
+	content: " ";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: 0;
+	bottom: 0;
+	right: 0;
+	background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+	z-index: 10;
+	background-size: 100% 2px, 3px 100%;
+	pointer-events: none;
+}
