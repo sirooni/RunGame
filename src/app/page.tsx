@@ -1,14 +1,18 @@
 'use client';
 import React, { useState } from "react";
-import { GameCanvas } from "@/components/GameCanvas";
+import dynamic from "next/dynamic";
 import { HighScoreList } from "@/components/HighScoreList";
 import { useCreateHighScore } from "@/hooks/use-high-scores";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Play, RotateCcw, Send, Gamepad2 } from "lucide-react";
+import { Play, RotateCcw, Send } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useToast } from "@/hooks/use-toast";
 import Image from "next/image";
+
+const GameCanvas = dynamic(() => import("@/components/GameCanvas").then((mod) => mod.GameCanvas), {
+	ssr: false,
+});
 
 type GameState = "menu" | "playing" | "gameover";
 
