@@ -10,11 +10,13 @@
 		"deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
 		"upload": "opennextjs-cloudflare build && opennextjs-cloudflare upload",
 		"preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
-		"cf-typegen": "wrangler types --env-interface CloudflareEnv ./cloudflare-env.d.ts"
+		"cf-typegen": "wrangler types --env-interface CloudflareEnv ./cloudflare-env.d.ts",
+		"migrate:dev": "node scripts/migrate-dev.mjs",
+		"migrate:prod": "node scripts/migrate-prod.mjs"
 	},
 	"dependencies": {
-		"@opennextjs/cloudflare": "^1.14.4",
 		"@hookform/resolvers": "^3.10.0",
+		"@opennextjs/cloudflare": "^1.14.4",
 		"@radix-ui/react-label": "^2.1.0",
 		"@radix-ui/react-slot": "^1.1.0",
 		"@radix-ui/react-toast": "^1.2.2",
@@ -22,6 +24,7 @@
 		"@tanstack/react-query": "^5.60.5",
 		"class-variance-authority": "^0.7.1",
 		"clsx": "^2.1.1",
+		"drizzle-orm": "^0.45.1",
 		"framer-motion": "^11.18.2",
 		"lucide-react": "^0.453.0",
 		"next": "15.5.9",
@@ -41,6 +44,7 @@
 		"@types/react-dom": "^19",
 		"eslint": "^9",
 		"eslint-config-next": "15.4.6",
+		"glob": "^13.0.0",
 		"tailwindcss": "^4",
 		"typescript": "^5",
 		"wrangler": "^4.54.0"

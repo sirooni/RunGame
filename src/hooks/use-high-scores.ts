@@ -1,28 +1,23 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { z } from "zod";
 
-// Mock schemas
 const insertHighScoreSchema = z.object({
   username: z.string().min(1),
   score: z.number().int(),
 });
 
 type InsertHighScore = z.infer<typeof insertHighScoreSchema>;
-
-type HighScore = InsertHighScore & { id: number };
-
-// Mock data store (in memory, reset on refresh)
-const mockScores: HighScore[] = [
-  { id: 1, username: "NEON_KING", score: 500 },
-  { id: 2, username: "CYBER_RUNNER", score: 300 },
-];
+type HighScore = InsertHighScore & { id: number; createdAt: string };
 
 export function useHighScores() {
   return useQuery({
     queryKey: ['highScores'],
     queryFn: async () => {
-      // Return mock data
-      return mockScores;
+      const response = await fetch('/api/high-scores');
+      if (!response.ok) {
+        throw new Error('Failed to fetch scores');
+      }
+      return response.json() as Promise<HighScore[]>;
     },
   });
 }
@@ -31,11 +26,19 @@ export function useCreateHighScore() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: async (data: InsertHighScore) => {
-      insertHighScoreSchema.parse(data);
-      await new Promise(resolve => setTimeout(resolve, 500));
-      const newScore = { ...data, id: Date.now() };
-      mockScores.push(newScore);
-      return newScore;
+      const response = await fetch('/api/high-scores', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(data),
+      });
+
+      if (!response.ok) {
+        throw new Error('Failed to create score');
+      }
+
+      return response.json() as Promise<HighScore>;
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['highScores'] });
